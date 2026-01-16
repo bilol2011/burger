@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container" style="background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);">
+    <div class="auth-card animate-up">
+        <div class="text-center mb-5">
+            <h2 style="font-size: 2.5rem; font-weight: 800;"><span class="text-gradient">Ro'yxatdan o'tish</span></h2>
+            <p class="text-muted">Viva Burger oilasiga qo'shiling!</p>
+        </div>
+        <form id="registerForm">
+            {% csrf_token %}
+            <div class="form-group mb-4">
+                <label class="small text-muted mb-2 ms-2">Foydalanuvchi nomi</label>
+                <input type="text" name="username" class="form-control" placeholder="Masalan: ali_01" required>
+            </div>
+            <div class="form-group mb-4">
+                <label class="small text-muted mb-2 ms-2">Email manzilingiz</label>
+                <input type="email" name="email" class="form-control" placeholder="ali@gmail.com" required>
+            </div>
+            <div class="form-group mb-5">
+                <label class="small text-muted mb-2 ms-2">Parol tanlang</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-premium w-100 py-3">Ro'yxatdan o'tish</button>
+        </form>
+        <div id="authStatus" class="mt-4 text-center" style="display: none; padding: 10px; border-radius: 10px;"></div>
+        <p class="mt-5 text-center text-muted small">
+            Hisobingiz bormi? <a href="{% url 'login' %}" style="color: var(--primary); font-weight: 600;">Kirish</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const statusDiv = document.getElementById('authStatus');
+
+        statusDiv.style.display = 'block';
+        statusDiv.innerHTML = 'Ro\'yxatdan o\'tkazilmoqda...';
+        statusDiv.style.background = 'rgba(255,190,51,0.1)';
+        statusDiv.style.color = 'var(--primary)';
+
+        try {
+            const response = await fetch('{% url "register" %}', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+                },
+                body: formData
+            });
+            const result = await response.json();
+            if (result.success) {
+                statusDiv.innerHTML = result.message;
+                statusDiv.style.background = 'rgba(0,255,0,0.1)';
+                statusDiv.style.color = '#00ff00';
+                setTimeout(() => window.location.href = '{% url "index" %}', 1000);
+            } else {
+                statusDiv.innerHTML = result.message;
+                statusDiv.style.background = 'rgba(255,0,0,0.1)';
+                statusDiv.style.color = '#ff4444';
+            }
+        } catch (error) {
+            statusDiv.innerHTML = 'Xatolik yuz berdi.';
+            statusDiv.style.background = 'rgba(255,0,0,0.1)';
+            statusDiv.style.color = '#ff4444';
+        }
+    });
+</script>
+{% endblock %}

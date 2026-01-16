@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="section-padding" style="min-height: 80vh; background: var(--dark);">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-5 animate-up">
+            <h2 style="font-weight: 700;">Buyurtmalar <span style="color: var(--primary);">Boshqaruvi</span></h2>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn-premium">Dashboard</a>
+        </div>
+
+        <div class="auth-card"
+            style="max-width: 100%; overflow-x: auto; padding: 0; border: none; background: var(--glass);">
+            <table class="table table-dark table-hover mb-0" style="background: transparent;">
+                <thead>
+                    <tr>
+                        <th style="background: transparent; border-bottom: 1px solid var(--glass-border);">Ism</th>
+                        <th style="background: transparent; border-bottom: 1px solid var(--glass-border);">Tel</th>
+                        <th style="background: transparent; border-bottom: 1px solid var(--glass-border);">Kishilar</th>
+                        <th style="background: transparent; border-bottom: 1px solid var(--glass-border);">Sana</th>
+                        <th style="background: transparent; border-bottom: 1px solid var(--glass-border);">Holat</th>
+                        <th style="background: transparent; border-bottom: 1px solid var(--glass-border);">Amallar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td style="background: transparent; border-bottom: 1px solid var(--glass-border);">{{ b.name }}
+                        </td>
+                        <td style="background: transparent; border-bottom: 1px solid var(--glass-border);">{{ b.phone }}
+                        </td>
+                        <td style="background: transparent; border-bottom: 1px solid var(--glass-border);">{{ b.persons
+                            }}</td>
+                        <td style="background: transparent; border-bottom: 1px solid var(--glass-border);">{{ b.date }}
+                        </td>
+                        <td style="background: transparent; border-bottom: 1px solid var(--glass-border);">
+                            <span
+                                class="badge {% if b.status == 'Tasdiqlandi' %}bg-success{% elif b.status == 'Bekor qilindi' %}bg-danger{% else %}bg-warning{% endif %}">
+                                {{ b.status }}
+                            </span>
+                        </td>
+                        <td style="background: transparent; border-bottom: 1px solid var(--glass-border);">
+                            <div class="dropdown d-inline">
+                                <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown">
+                                    Holat
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li><a class="dropdown-item"
+                                            href="{{ url_for('update_booking_status', id=b.id, status='Tasdiqlandi') }}">Tasdiqlash</a>
+                                    </li>
+                                    <li><a class="dropdown-item"
+                                            href="{{ url_for('update_booking_status', id=b.id, status='Bekor qilindi') }}">Bekor
+                                            qilish</a></li>
+                                </ul>
+                            </div>
+                            <a href="{{ url_for('delete_booking', id=b.id) }}" class="ms-2 text-danger"
+                                onclick="return confirm('O\'chirmoqchimisiz?')"><i data-lucide="trash-2"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Viva Burger - Premium Restaurant{% endblock %}</title>
+
+    <!-- CDNs -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+
+<body>
+
+    <header class="header_section" id="navbar">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="{% url 'index' %}">
+                    <span>Viva Burger</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent">
+                    <i data-lucide="menu" style="color: white;"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Asosiy</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#menu">Menyu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#book">Stol Band Qilish</a></li>
+                        {% if user.is_authenticated and user.is_staff %}
+                        <li class="nav-item"><a class="nav-link" href="/admin/"
+                                style="color: var(--primary) !important;">Admin Panel</a></li>
+                        {% endif %}
+                    </ul>
+                    <div class="user_option d-flex align-items-center">
+                        {% if user.is_authenticated %}
+                        <span class="me-3 text-white-50 small">Salom, {{ user.username }}</span>
+                        <a href="{% url 'logout' %}" class="btn-premium py-2 px-4 shadow-sm">Chiqish</a>
+                        {% else %}
+                        <a href="{% url 'login' %}" class="nav-link">Kirish</a>
+                        <a href="#menu" class="btn-premium py-2 px-4 shadow-sm ms-3">Buyurtma</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="section-padding">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="footer-logo">Viva Burger</h2>
+                    <p class="text-muted mx-auto" style="max-width: 500px;">Toshkentdagi eng mazali va sifatli tezkor
+                        taomlar maskani. Biz har kun siz uchun eng yaxshisini tayyorlaymiz.</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-auto">
+                    <div class="social-links">
+                        <a href="#" class="text-white"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="text-white"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="text-white"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="text-white"><i data-lucide="send"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-5" style="border-color: var(--glass-border);">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-muted small">&copy; 2026 Viva Burger. Barcha huquqlar himoyalangan.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="text-muted small">Ish vaqti: 09:00 - 23:00</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Navbar scroll effect
+        window.onscroll = function () {
+            var navbar = document.getElementById("navbar");
+            if (window.pageYOffset > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        };
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

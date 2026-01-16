@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="section-padding" style="min-height: 80vh; background: var(--dark);">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-5 animate-up">
+            <h2 style="font-weight: 700;">Admin <span style="color: var(--primary);">Panel</span></h2>
+            <div class="d-flex">
+                <a href="{{ url_for('admin_products') }}" class="btn-premium me-3">Mahsulotlarni boshqarish</a>
+                <a href="{{ url_for('index') }}" class="btn-premium"
+                    style="background: transparent; border: 1px solid var(--glass-border); color: white;">Saytga
+                    qaytish</a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 mb-4 animate-up">
+                <a href="{{ url_for('admin_products') }}" style="text-decoration: none;">
+                    <div class="auth-card" style="text-align: center; max-width: 100%;">
+                        <i data-lucide="package"
+                            style="width: 48px; height: 48px; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3>{{ products_count }}</h3>
+                        <p class="text-muted">Mahsulotlar</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 mb-4 animate-up" style="animation-delay: 0.1s;">
+                <a href="{{ url_for('admin_bookings') }}" style="text-decoration: none;">
+                    <div class="auth-card" style="text-align: center; max-width: 100%;">
+                        <i data-lucide="calendar"
+                            style="width: 48px; height: 48px; color: #ff0055; margin-bottom: 20px;"></i>
+                        <h3>{{ bookings_count }}</h3>
+                        <p class="text-muted">Buyurtmalar</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 mb-4 animate-up" style="animation-delay: 0.2s;">
+                <div class="auth-card" style="text-align: center; max-width: 100%;">
+                    <i data-lucide="users" style="width: 48px; height: 48px; color: #00d2ff; margin-bottom: 20px;"></i>
+                    <h3>{{ users_count }}</h3>
+                    <p class="text-muted">Foydalanuvchilar</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4 animate-up" style="animation-delay: 0.3s;">
+                <div class="auth-card" style="text-align: center; max-width: 100%;">
+                    <i data-lucide="bot" style="width: 48px; height: 48px; color: #00ff88; margin-bottom: 20px;"></i>
+                    <h3>Telegram</h3>
+                    <p class="text-muted">Bot Faol</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
