@@ -9,8 +9,8 @@ from .models import Category, Product, Booking
 from django.utils.text import slugify
 
 # Telegram Bot Config
-TELEGRAM_BOT_TOKEN = 'YOUR_BOT_TOKEN'
-TELEGRAM_CHAT_ID = 'YOUR_CHAT_ID'
+TELEGRAM_BOT_TOKEN = '8067255293:AAHGF9xh-A9-ZzQ1q-4NW9Qq5BRlbIkc_Xc'
+TELEGRAM_CHAT_ID = '5874299329'
 
 def send_telegram_message(message):
     if TELEGRAM_BOT_TOKEN == 'YOUR_BOT_TOKEN':
@@ -97,6 +97,11 @@ def book_table(request):
         else:
             return JsonResponse({'success': False, 'message': 'Xatolik yuz berdi.'}, status=500)
     return redirect('index')
+
+def set_language(request, lang):
+    if lang in ['uz', 'ru', 'en']:
+        request.session['lang'] = lang
+    return redirect(request.META.get('HTTP_REFERER', 'index'))
 
 def seed_data():
     menu_items = [

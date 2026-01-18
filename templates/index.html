@@ -7,11 +7,11 @@
   <div class="container">
     <div class="row align-items-center min-vh-100">
       <div class="col-lg-7 hero_content">
-        <h1 class="animate-up">Premium Fast Food <br> <span class="text-gradient">Tajribasi</span></h1>
-        <p class="animate-up delay-1">Bizning maxsus retseptlarimiz asosida tayyorlangan dunyodagi eng mazali burgerlar
-          va pitsalardan bahramand bo'ling. 100% yangi va tabiiy mahsulotlar.</p>
+        <h1 class="animate-up">{{ t('hero_title') }} <br> <span class="text-gradient">{{ t('hero_experience') }}</span>
+        </h1>
+        <p class="animate-up delay-1">{{ t('hero_subtitle') }}</p>
         <div class="btn-box animate-up delay-2">
-          <a href="#menu" class="btn-premium">Hoziroq buyurtma bering</a>
+          <a href="#menu" class="btn-premium">{{ t('order_now') }}</a>
         </div>
       </div>
       <div class="col-lg-5 d-none d-lg-block">
@@ -32,8 +32,8 @@
           <div class="feature-icon">
             <i data-lucide="utensils" size="32"></i>
           </div>
-          <h3>Sifatli Taom</h3>
-          <p>Faqatgina eng yangi va sifatli mahsulotlardan foydalanamiz.</p>
+          <h3>{{ t('quality_food') }}</h3>
+          <p>{{ t('quality_food_desc') }}</p>
         </div>
       </div>
       <div class="col-md-4 mb-4 mb-md-0">
@@ -41,8 +41,8 @@
           <div class="feature-icon">
             <i data-lucide="truck" size="32"></i>
           </div>
-          <h3>Tezkor Yetkazib Berish</h3>
-          <p>Sizning buyurtmangizni 30 daqiqa ichida yetkazib beramiz.</p>
+          <h3>{{ t('fast_delivery') }}</h3>
+          <p>{{ t('fast_delivery_desc') }}</p>
         </div>
       </div>
       <div class="col-md-4">
@@ -50,8 +50,8 @@
           <div class="feature-icon">
             <i data-lucide="award" size="32"></i>
           </div>
-          <h3>Eng Yaxshi Retseptlar</h3>
-          <p>Bizning oshpazlarimiz tomonidan yaratilgan mahsus ta'm.</p>
+          <h3>{{ t('best_recipes') }}</h3>
+          <p>{{ t('best_recipes_desc') }}</p>
         </div>
       </div>
     </div>
@@ -62,12 +62,13 @@
 <section class="section-padding" id="menu">
   <div class="container">
     <div class="text-center mb-5 animate-up">
-      <h2 style="font-size: 3.5rem; font-weight: 800;">Bizning <span class="text-gradient">Menyu</span></h2>
-      <p class="text-muted">Kichik tanovuldan tortib katta ziyofatgacha</p>
+      <h2 style="font-size: 3.5rem; font-weight: 800;">{{ t('our_menu') }} <span class="text-gradient">{{ t('menu')
+          }}</span></h2>
+      <p class="text-muted">{{ t('hero_subtitle')|truncatechars:50 }}</p>
     </div>
 
     <ul class="filters_menu animate-up">
-      <li class="active" onclick="filterMenu('All')">Hammasi</li>
+      <li class="active" onclick="filterMenu('All')">{{ t('all') }}</li>
       {% for cat in categories %}
       <li onclick="filterMenu('{{ cat.name }}')">{{ cat.name }}</li>
       {% endfor %}
@@ -102,12 +103,10 @@
     <div class="booking_form_container animate-up special-offer-card">
       <div class="row align-items-center">
         <div class="col-lg-6">
-          <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800;" class="mb-4">Bugungi <span
-              class="text-gradient">Maxsus Taklif</span></h2>
-          <p class="mb-5" style="font-size: 1.2rem; color: var(--text-muted);">Har qanday katta burger sotib olsangiz,
-            o'rta hajmdagi Coca-Cola va
-            friz mutlaqo bepul! Faqat bugun.</p>
-          <a href="#menu" class="btn-premium">Foydalanish</a>
+          <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800;" class="mb-4">{{ t('special_offer_title') }}
+            <span class="text-gradient">{{ t('special_offer_label') }}</span></h2>
+          <p class="mb-5" style="font-size: 1.2rem; color: var(--text-muted);">{{ t('special_offer_desc') }}</p>
+          <a href="#menu" class="btn-premium">{{ t('use_offer') }}</a>
         </div>
         <div class="col-lg-6 d-none d-lg-block">
           <div class="offer-img-box">
@@ -123,29 +122,28 @@
 <section class="book_section" id="book">
   <div class="container">
     <div class="booking_form_container animate-up">
-      <h2 class="text-center mb-5" style="font-size: 3rem; font-weight: 800;">Stol <span class="text-gradient">Band
-          Qilish</span></h2>
+      <h2 class="text-center mb-5" style="font-size: 3rem; font-weight: 800;">{{ t('book_table') }}</h2>
       <form id="bookingForm">
         {% csrf_token %}
         <div class="form-group mb-4">
-          <input type="text" name="name" class="form-control" placeholder="Ismingiz" required>
+          <input type="text" name="name" class="form-control" placeholder="{{ t('your_name') }}" required>
         </div>
         <div class="row">
           <div class="col-md-6 form-group mb-4">
-            <input type="tel" name="phone" class="form-control" placeholder="Telefon raqamingiz" required>
+            <input type="tel" name="phone" class="form-control" placeholder="{{ t('your_phone') }}" required>
           </div>
           <div class="col-md-6 form-group mb-4">
-            <input type="email" name="email" class="form-control" placeholder="Email (ixtiyoriy)">
+            <input type="email" name="email" class="form-control" placeholder="{{ t('email_opt') }}">
           </div>
         </div>
         <div class="row">
           <div class="col-md-6 form-group mb-4">
             <select name="persons" class="form-control">
-              <option value="1">1 Kishilik</option>
-              <option value="2">2 Kishilik</option>
-              <option value="3">3 Kishilik</option>
-              <option value="4">4 Kishilik</option>
-              <option value="5+">5+ Kishilik</option>
+              <option value="1">1 {{ t('persons_count') }}</option>
+              <option value="2">2 {{ t('persons_count') }}</option>
+              <option value="3">3 {{ t('persons_count') }}</option>
+              <option value="4">4 {{ t('persons_count') }}</option>
+              <option value="5+">5+ {{ t('persons_count') }}</option>
             </select>
           </div>
           <div class="col-md-6 form-group mb-4">
@@ -153,7 +151,7 @@
           </div>
         </div>
         <div class="text-center mt-4">
-          <button type="submit" class="btn-premium w-100" style="padding: 20px;">Hoziroq Band Qiling</button>
+          <button type="submit" class="btn-premium w-100" style="padding: 20px;">{{ t('book_now_btn') }}</button>
         </div>
       </form>
       <div id="bookingStatus" class="mt-4 text-center" style="display: none; padding: 15px; border-radius: 10px;"></div>
@@ -194,7 +192,7 @@
     const statusDiv = document.getElementById('bookingStatus');
 
     statusDiv.style.display = 'block';
-    statusDiv.innerHTML = 'Yuborilmoqda...';
+    statusDiv.innerHTML = "{{ t('sending') }}";
     statusDiv.style.background = 'rgba(255,190,51,0.1)';
     statusDiv.style.color = 'var(--primary)';
 
@@ -218,7 +216,7 @@
         statusDiv.style.color = '#ff4444';
       }
     } catch (error) {
-      statusDiv.innerHTML = 'Xatolik yuz berdi. Iltimos qaytadan urinib ko\'ring.';
+      statusDiv.innerHTML = "{{ t('error_occurred') }}";
       statusDiv.style.background = 'rgba(255,0,0,0.1)';
       statusDiv.style.color = '#ff4444';
     }

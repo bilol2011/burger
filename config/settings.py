@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-%m5xeqo(p-s1i-qz3&*k*ntpxa3+b+4ej)_sm!cad!44*dij70
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['bilol2011.pythonanywhere.com']
 
 
 # Application definition
@@ -62,6 +62,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'config.context_processors.translation_processor',
             ],
         },
     },

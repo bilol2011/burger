@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="{{ current_lang }}">
 
 <head>
     <meta charset="UTF-8">
@@ -31,9 +31,10 @@
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav mx-auto">
-                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Asosiy</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#menu">Menyu</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#book">Stol Band Qilish</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">{{ t('home') }}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#menu">{{ t('menu') }}</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#book">{{ t('book_table') }}</a>
+                        </li>
                         {% if user.is_authenticated and user.is_staff %}
                         <li class="nav-item"><a class="nav-link" href="/admin/"
                                 style="color: var(--primary) !important;">Admin Panel</a></li>
@@ -41,12 +42,26 @@
                     </ul>
                     <div class="user_option d-flex align-items-center">
                         {% if user.is_authenticated %}
-                        <span class="me-3 text-white-50 small">Salom, {{ user.username }}</span>
-                        <a href="{% url 'logout' %}" class="btn-premium py-2 px-4 shadow-sm">Chiqish</a>
+                        <span class="me-3 text-white-50 small">{{ t('hello') }}, {{ user.username }}</span>
+                        <a href="{% url 'logout' %}" class="btn-premium py-2 px-4 shadow-sm">{{ t('logout') }}</a>
                         {% else %}
-                        <a href="{% url 'login' %}" class="nav-link">Kirish</a>
-                        <a href="#menu" class="btn-premium py-2 px-4 shadow-sm ms-3">Buyurtma</a>
+                        <a href="{% url 'login' %}" class="nav-link">{{ t('login') }}</a>
+                        <a href="#menu" class="btn-premium py-2 px-4 shadow-sm ms-3">{{ t('order_now') }}</a>
                         {% endif %}
+
+                        <!-- Languange Switcher -->
+                        <div class="dropdown ms-3">
+                            <button class="btn btn-outline-light dropdown-toggle btn-sm py-2 px-3 border-0 bg-glass"
+                                type="button" data-bs-toggle="dropdown"
+                                style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                                {{ current_lang|upper }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="{% url 'set_language' 'uz' %}">O'zbekcha</a></li>
+                                <li><a class="dropdown-item" href="{% url 'set_language' 'ru' %}">Русский</a></li>
+                                <li><a class="dropdown-item" href="{% url 'set_language' 'en' %}">English</a></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </nav>
@@ -60,8 +75,7 @@
             <div class="row text-center mb-5">
                 <div class="col-12">
                     <h2 class="footer-logo">Viva Burger</h2>
-                    <p class="text-muted mx-auto" style="max-width: 500px;">Toshkentdagi eng mazali va sifatli tezkor
-                        taomlar maskani. Biz har kun siz uchun eng yaxshisini tayyorlaymiz.</p>
+                    <p class="text-muted mx-auto" style="max-width: 500px;">{{ t('footer_text') }}</p>
                 </div>
             </div>
             <div class="row justify-content-center">
@@ -77,10 +91,10 @@
             <hr class="my-5" style="border-color: var(--glass-border);">
             <div class="row">
                 <div class="col-md-6 text-center text-md-start">
-                    <p class="text-muted small">&copy; 2026 Viva Burger. Barcha huquqlar himoyalangan.</p>
+                    <p class="text-muted small">&copy; 2026 Viva Burger. {{ t('all_rights_reserved') }}.</p>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
-                    <p class="text-muted small">Ish vaqti: 09:00 - 23:00</p>
+                    <p class="text-muted small">{{ t('working_hours') }}: 09:00 - 23:00</p>
                 </div>
             </div>
         </div>
